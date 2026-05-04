@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="CalendarDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Appointment">
+    <Key>
+      <PropertyRef Name="AppointmentID" />
+    </Key>
+    <Property Name="AppointmentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Location" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="StartTime" Type="DateTime" Precision="3" />
+    <Property Name="EndTime" Type="DateTime" Precision="3" />
+    <Property Name="UserID" Type="Int32" />
+    <Property Name="IsGroup" Type="Boolean" />
+    <NavigationProperty Name="User" Relationship="Self.FK__Appointme__UserI__4D94879B" FromRole="Appointment" ToRole="User" />
+    <NavigationProperty Name="GroupMeeting" Relationship="Self.FK__GroupMeet__Appoi__534D60F1" FromRole="Appointment" ToRole="GroupMeeting" />
+    <NavigationProperty Name="Reminder" Relationship="Self.FK__Reminder__Appoin__5070F446" FromRole="Appointment" ToRole="Reminder" />
+  </EntityType>
+  <EntityType Name="GroupMeeting">
+    <Key>
+      <PropertyRef Name="GroupID" />
+    </Key>
+    <Property Name="GroupID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="AppointmentID" Type="Int32" />
+    <NavigationProperty Name="Appointment" Relationship="Self.FK__GroupMeet__Appoi__534D60F1" FromRole="GroupMeeting" ToRole="Appointment" />
+  </EntityType>
+  <EntityType Name="Reminder">
+    <Key>
+      <PropertyRef Name="ReminderID" />
+    </Key>
+    <Property Name="ReminderID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="AppointmentID" Type="Int32" />
+    <Property Name="ReminderTime" Type="Int32" />
+    <NavigationProperty Name="Appointment" Relationship="Self.FK__Reminder__Appoin__5070F446" FromRole="Reminder" ToRole="Appointment" />
+  </EntityType>
+  <EntityType Name="User">
+    <Key>
+      <PropertyRef Name="UserID" />
+    </Key>
+    <Property Name="UserID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Appointment" Relationship="Self.FK__Appointme__UserI__4D94879B" FromRole="User" ToRole="Appointment" />
+  </EntityType>
+  <Association Name="FK__Appointme__UserI__4D94879B">
+    <End Role="User" Type="Self.User" Multiplicity="0..1" />
+    <End Role="Appointment" Type="Self.Appointment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="User">
+        <PropertyRef Name="UserID" />
+      </Principal>
+      <Dependent Role="Appointment">
+        <PropertyRef Name="UserID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__GroupMeet__Appoi__534D60F1">
+    <End Role="Appointment" Type="Self.Appointment" Multiplicity="0..1" />
+    <End Role="GroupMeeting" Type="Self.GroupMeeting" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Appointment">
+        <PropertyRef Name="AppointmentID" />
+      </Principal>
+      <Dependent Role="GroupMeeting">
+        <PropertyRef Name="AppointmentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Reminder__Appoin__5070F446">
+    <End Role="Appointment" Type="Self.Appointment" Multiplicity="0..1" />
+    <End Role="Reminder" Type="Self.Reminder" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Appointment">
+        <PropertyRef Name="AppointmentID" />
+      </Principal>
+      <Dependent Role="Reminder">
+        <PropertyRef Name="AppointmentID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="CalendarDBEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Appointment" EntityType="Self.Appointment" />
+    <EntitySet Name="GroupMeeting" EntityType="Self.GroupMeeting" />
+    <EntitySet Name="Reminder" EntityType="Self.Reminder" />
+    <EntitySet Name="User" EntityType="Self.User" />
+    <AssociationSet Name="FK__Appointme__UserI__4D94879B" Association="Self.FK__Appointme__UserI__4D94879B">
+      <End Role="User" EntitySet="User" />
+      <End Role="Appointment" EntitySet="Appointment" />
+    </AssociationSet>
+    <AssociationSet Name="FK__GroupMeet__Appoi__534D60F1" Association="Self.FK__GroupMeet__Appoi__534D60F1">
+      <End Role="Appointment" EntitySet="Appointment" />
+      <End Role="GroupMeeting" EntitySet="GroupMeeting" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Reminder__Appoin__5070F446" Association="Self.FK__Reminder__Appoin__5070F446">
+      <End Role="Appointment" EntitySet="Appointment" />
+      <End Role="Reminder" EntitySet="Reminder" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
